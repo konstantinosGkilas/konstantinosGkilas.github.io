@@ -1,9 +1,3 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,7 +23,8 @@
 }
 
 body {
-  @apply bg-gray-900 text-white overflow-x-hidden;
+  @apply text-white overflow-x-hidden;
+  background: #0a0a1a;
   cursor: none;
 }
 
@@ -62,12 +57,12 @@ html {
 
 ::-moz-selection {
   color: white;
-  background: black;
+  background: #7C3AED;
 }
 
 ::selection {
   color: white;
-  background: black;
+  background: #7C3AED;
 }
 
 .section-container {
@@ -156,9 +151,9 @@ a {
       border-radius: 50%;
       transition: all 0.4s ease;
       backface-visibility: hidden;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(10, 10, 26, 0.7);
       @supports not (backdrop-filter: blur(1px)) {
-        background: rgba(0, 0, 0, 0.8);
+        background: rgba(10, 10, 26, 0.9);
       }
 
       > div {
@@ -172,8 +167,8 @@ a {
               90deg,
               #ffffff 0%,
               #ffffff 50%,
-              #6dd5ed 51%,
-              #2193b0 100%
+              #A855F7 51%,
+              #3B82F6 100%
             );
             background-size: 200% 100%;
             -webkit-background-clip: text;
@@ -198,12 +193,13 @@ a {
     transform-origin: left;
     will-change: transform;
     transform: scaleX(0);
-    @apply w-full bg-white;
+    @apply w-full;
+    background: linear-gradient(90deg, #7C3AED, #3B82F6);
   }
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+  background: linear-gradient(90deg, #A855F7 0%, #3B82F6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -213,8 +209,8 @@ a {
     90deg,
     #ffffff 0%,
     #ffffff 50%,
-    #6dd5ed 51%,
-    #2193b0 100%
+    #A855F7 51%,
+    #3B82F6 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -231,14 +227,13 @@ a {
 }
 
 footer {
-  background: url("/footer-bg.svg"),
-    linear-gradient(
-      153.86deg,
-      #02494c 0%,
-      #016877 15.69%,
-      #0d576d 48.9%,
-      #004865 95.52%
-    );
+  background: linear-gradient(
+    153.86deg,
+    #1a0a2e 0%,
+    #2d1066 15.69%,
+    #1e1b4b 48.9%,
+    #172554 95.52%
+  );
 }
 
 .section-heading {
@@ -247,4 +242,33 @@ footer {
 
 .section-title-sm {
   @apply uppercase tracking-widest text-gray-200 text-sm;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) translateX(30px);
+  }
 }

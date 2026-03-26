@@ -44,7 +44,7 @@ export const PROJECTS: IProject[] = [
     name: "Enterprise Workflow Systems",
     description:
       "Lifecycle management for large organizations — beneficiary tracking, document workflows, process engines.",
-    gradient: ["#0d2137", "#1a3d5c"],
+    gradient: ["#1a0a2e", "#2d1b4e"],
     url: "https://github.com/konstantinosGkilas",
     tech: ["jBPM", "Drools", "Camel", "Alfresco", "Keycloak"],
   },
@@ -52,7 +52,7 @@ export const PROJECTS: IProject[] = [
     name: "National-Scale Public Platforms",
     description:
       "Citizen-facing platforms with strict interoperability — cross-system auth, government API sync, compliance by design.",
-    gradient: ["#0d2e1a", "#1a4a2e"],
+    gradient: ["#0d1a3a", "#1a2d5c"],
     url: "https://github.com/konstantinosGkilas",
     tech: ["Spring Boot", "Feign", "Redis", "PostgreSQL", "Liquibase"],
   },
@@ -68,7 +68,7 @@ export const PROJECTS: IProject[] = [
     name: "Geospatial & Prediction",
     description:
       "Hybrid API routing for coordinate resolution, polygon math, map tile generation via OpenStreetMap.",
-    gradient: ["#0d2e3a", "#1a4552"],
+    gradient: ["#0f1a3a", "#1e2d52"],
     url: "https://github.com/konstantinosGkilas",
     tech: ["FastAPI", "Python", "OpenStreetMap", "PostgreSQL"],
   },
@@ -76,7 +76,7 @@ export const PROJECTS: IProject[] = [
     name: "DevSecOps Infrastructure",
     description:
       "CI/CD and security pipelines across projects — static analysis, vulnerability scanning, artifact management. Predominantly self-hosted.",
-    gradient: ["#2e1a00", "#4a2e0d"],
+    gradient: ["#1a0d2e", "#2e1a48"],
     url: "https://github.com/konstantinosGkilas",
     tech: ["Jenkins", "SonarQube", "Fortify", "Nexus", "GitLab CI"],
   },
@@ -84,7 +84,7 @@ export const PROJECTS: IProject[] = [
     name: "Data Engineering & ETL",
     description:
       "Python-heavy extraction and canonicalization pipelines, fuzzy matching, dynamic query composition.",
-    gradient: ["#0d2e2e", "#1a4545"],
+    gradient: ["#0d1a2e", "#1a2d45"],
     url: "https://github.com/konstantinosGkilas",
     tech: ["Python", "FastAPI", "Spring", "PostgreSQL", "Oracle"],
   },
@@ -96,6 +96,13 @@ export const SKILLS = {
   data: ["PostgreSQL", "Oracle", "Redis", "MongoDB", "Liquibase"],
   devops: ["Kubernetes", "Docker", "Jenkins", "SonarQube", "Nexus", "GitLab CI", "Azure DevOps", "Fortify"],
 };
+
+export const STATS = [
+  { value: 5, suffix: "+", label: "Years Experience" },
+  { value: 6, suffix: "", label: "Domains Mastered" },
+  { value: 8, suffix: "+", label: "Tech Stacks" },
+  { value: 10, suffix: "+", label: "Enterprise Projects" },
+];
 
 export enum Branch {
   LEFT = "leftSide",

@@ -1,9 +1,3 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 import styles from "./ProjectTile.module.scss";
 import Image from "next/image";
 import React, { MutableRefObject, useEffect, useRef } from "react";
@@ -34,7 +28,7 @@ const ProjectTile = ({
       max: 5,
       speed: 400,
       glare: true,
-      "max-glare": 0.2,
+      "max-glare": 0.15,
       gyroscope: false,
     });
   }, [projectCard]);
@@ -45,7 +39,11 @@ const ProjectTile = ({
         <span
           key={t}
           className="text-xs font-medium px-2 py-1 rounded-full"
-          style={{ background: "rgba(255,255,255,0.15)", color: "#fff" }}
+          style={{
+            background: "rgba(168, 85, 247, 0.15)",
+            border: "1px solid rgba(168, 85, 247, 0.2)",
+            color: "#e9d5ff",
+          }}
         >
           {t}
         </span>
@@ -125,6 +123,17 @@ const ProjectTile = ({
         `}
         style={{
           background: `linear-gradient(90deg, ${stop1} 0%, ${stop2} 100%)`,
+          border: "1px solid rgba(168, 85, 247, 0.1)",
+          boxShadow: "0 0 30px rgba(124, 58, 237, 0.05)",
+          transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = "rgba(168, 85, 247, 0.3)";
+          e.currentTarget.style.boxShadow = "0 0 40px rgba(124, 58, 237, 0.15)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = "rgba(168, 85, 247, 0.1)";
+          e.currentTarget.style.boxShadow = "0 0 30px rgba(124, 58, 237, 0.05)";
         }}
       >
         <Image

@@ -1,9 +1,3 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 import { METADATA } from "../constants";
 import Head from "next/head";
 import React, { useEffect, useState } from "react";
@@ -15,15 +9,17 @@ import Layout from "@/components/common/layout";
 import Header from "@/components/common/header";
 import ProgressIndicator from "@/components/common/progress-indicator";
 import Cursor from "@/components/common/cursor";
+import ParticleBackground from "@/components/common/particles";
 import HeroSection from "@/components/home/hero";
+import AboutSection from "@/components/home/about";
+import StatsSection from "@/components/home/stats";
 import ProjectsSection from "@/components/home/projects";
 import QuoteSection from "@/components/home/quote";
 import SkillsSection from "@/components/home/skills";
+import TimelineSection from "@/components/home/timeline";
 import CollaborationSection from "@/components/home/collaboration";
 import Footer from "@/components/common/footer";
-import TimelineSection from "@/components/home/timeline";
 import Scripts from "@/components/common/scripts";
-import AboutSection from "@/components/home/about";
 
 const DEBOUNCE_TIME = 100;
 
@@ -65,7 +61,10 @@ export default function Home() {
   }, [timer]);
 
   const renderBackdrop = (): React.ReactNode => (
-    <div className="fixed top-0 left-0 h-screen w-screen bg-gray-900 -z-1"></div>
+    <div
+      className="fixed top-0 left-0 h-screen w-screen -z-1"
+      style={{ background: "#0a0a1a" }}
+    ></div>
   );
 
   return (
@@ -79,8 +78,10 @@ export default function Home() {
         <Cursor isDesktop={isDesktop} />
         <main className="flex-col flex">
           {renderBackdrop()}
+          <ParticleBackground />
           <HeroSection />
           <AboutSection />
+          <StatsSection />
           <ProjectsSection isDesktop={isDesktop} />
           <QuoteSection />
           <SkillsSection />

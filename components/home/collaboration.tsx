@@ -1,13 +1,9 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 import { gsap, Linear } from "gsap";
 import { MutableRefObject, useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { isSmallScreen, NO_MOTION_PREFERENCE_QUERY } from "pages";
+import { SOCIAL_LINKS } from "../../constants";
+import Button, { ButtonTypes } from "../common/button";
 
 const COLLABORATION_STYLE = {
   SLIDING_TEXT: "opacity-20 text-5xl md:text-7xl font-bold whitespace-nowrap",
@@ -92,15 +88,39 @@ const CollaborationSection = () => {
   );
 
   const renderTitle = () => (
-    <h1
-      ref={quoteRef}
-      className={`${COLLABORATION_STYLE.TITLE} ${
-        willChange ? "will-change-opacity" : ""
-      }`}
-    >
-      Interested in <span className="text-strong font-bold">Collaboration</span>
-      ?
-    </h1>
+    <div className="flex flex-col items-center">
+      <h1
+        ref={quoteRef}
+        className={`${COLLABORATION_STYLE.TITLE} ${
+          willChange ? "will-change-opacity" : ""
+        }`}
+      >
+        Interested in <span className="text-strong font-bold">Collaboration</span>
+        ?
+      </h1>
+      <div className="flex mt-8">
+        <Button
+          classes="mr-3"
+          type={ButtonTypes.OUTLINE}
+          name="GitHub"
+          otherProps={{
+            target: "_blank",
+            rel: "noreferrer",
+          }}
+          href={SOCIAL_LINKS.github}
+        />
+        <Button
+          classes="ml-3"
+          type={ButtonTypes.PRIMARY}
+          name="Let's Connect"
+          href={SOCIAL_LINKS.linkedin}
+          otherProps={{
+            target: "_blank",
+            rel: "noreferrer",
+          }}
+        />
+      </div>
+    </div>
   );
 
   return (

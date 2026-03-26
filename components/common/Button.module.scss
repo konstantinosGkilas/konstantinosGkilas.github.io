@@ -1,13 +1,7 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 .primary {
-  @apply text-gray-900;
+  @apply text-white;
 
-  background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 50%, #2193b0 100%),
+  background: linear-gradient(90deg, #7C3AED 0%, #3B82F6 50%, #7C3AED 100%),
     linear-gradient(0deg, #ffffff, #ffffff);
   background-size: 200% 100%;
 
@@ -17,10 +11,14 @@
 }
 
 .outline {
-  @apply border-white border-2;
+  @apply border-2;
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #A855F7;
 
   &:hover {
-    @apply bg-white text-gray-900 opacity-90;
+    background: rgba(168, 85, 247, 0.1);
+    border-color: #A855F7;
+    color: white;
   }
 }
 

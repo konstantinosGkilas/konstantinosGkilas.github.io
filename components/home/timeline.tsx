@@ -1,9 +1,3 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 import { MutableRefObject, useEffect, useRef, useState } from "react";
 import {
   Branch,
@@ -20,8 +14,8 @@ import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { IDesktop, isSmallScreen } from "pages";
 
-const svgColor = "#9CA3AF";
-const animColor = "#FCD34D";
+const svgColor = "rgba(168, 85, 247, 0.3)";
+const animColor = "#7C3AED";
 const separation = 450;
 const strokeWidth = 2;
 const leftBranchX = 13;
@@ -69,18 +63,15 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
             {
               const { shouldDrawLine } = node;
 
-              // special handling for last checkpoint
               if (!next) {
                 lineY = y - separation / 2;
               }
 
-              // special handling for dot without line
               if (!shouldDrawLine) {
                 dotY = y;
               }
 
               if (shouldDrawLine) {
-                // TO DO fix syntax
                 svg = shouldDrawLine
                   ? `${drawLine(node, lineY, index, isDiverged)}${svg}`
                   : svg;
@@ -94,15 +85,12 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
           case NodeTypes.DIVERGE:
             {
               isDiverged = true;
-
               svg = `${drawBranch(node, y, index)}${svg}`;
             }
             break;
           case NodeTypes.CONVERGE:
             {
               isDiverged = false;
-
-              // Drawing CONVERGE branch with previous line and index
               svg = `${drawBranch(node, y - separation, index - 1)}${svg}`;
             }
             break;
@@ -117,7 +105,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   };
 
   const getDotString = (x: number, y: number) => {
-    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#111827' x=${
+    return `<rect class='dot' width=${dotSize} height=${dotSize} fill='#0a0a1a' x=${
       x - dotSize / 2
     } y=${
       y - dotSize / 2
@@ -131,12 +119,10 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   ) => {
     const { next, alignment } = timelineNode as LinkedCheckpointNode;
 
-    // Diverging
     if (next && next.type === NodeTypes.DIVERGE) {
       y = y - curveLength + 6 * dotSize;
     }
 
-    // Converging
     if (next && next.type === NodeTypes.CONVERGE) {
       y = y + curveLength - 6 * dotSize;
     }
@@ -171,7 +157,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
       ? `<p class='text-xl mt-2 text-gray-200 font-medium tracking-wide'>${subtitle}</p>`
       : "";
 
-    return `<foreignObject x=${foreignObjectX} y=${foreignObjectY} width=${foreignObjectWidth} 
+    return `<foreignObject x=${foreignObjectX} y=${foreignObjectY} width=${foreignObjectWidth}
         height=${separation}>${logoString}<p class='${titleSizeClass}'>${title}</p>${subtitleString}</foreignObject>`;
   };
 
@@ -188,12 +174,10 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
 
     const lineY = Math.abs(y + separation);
 
-    // Smaller line for Diverging
     if (isPrevDiverge) {
       return `<line class='str' x1=${leftBranchX} y1=${y} x2=${leftBranchX} y2=${lineY} stroke=${svgColor} /><line class='str line-${i}' x1=${leftBranchX} y1=${y} x2=${leftBranchX} y2=${lineY} stroke=${animColor} />`;
     }
 
-    // Smaller line for Converging
     if (isNextConverge) {
       return `<line class='str' x1=${leftBranchX} y1=${y} x2=${leftBranchX} y2=${lineY} stroke=${svgColor} /><line class='str line-${i}' x1=${leftBranchX} y1=${y} x2=${leftBranchX} y2=${lineY} stroke=${animColor} />`;
     }
@@ -202,7 +186,6 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
 
     let str = `<line class='str' x1=${lineX} y1=${y} x2=${lineX} y2=${lineY} stroke=${svgColor} /><line class='str line-${i}' x1=${lineX} y1=${y} x2=${lineX} y2=${lineY} stroke=${animColor} />`;
 
-    // If already diverged, draw parallel line to the existing line
     if (isDiverged) {
       const divergedLineX =
         alignment === Branch.LEFT ? rightBranchX : leftBranchX;
@@ -365,7 +348,6 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
 
   const setSlidesAnimation = (timeline: GSAPTimeline): void => {
     svgCheckpointItems.forEach((_, index) => {
-      // all except the first slide
       if (index !== 0) {
         timeline.fromTo(
           screenContainer.current.querySelector(`.slide-${index + 1}`),
@@ -374,7 +356,6 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
         );
       }
 
-      // all except the last slide
       if (index !== svgCheckpointItems.length - 1) {
         timeline.to(
           screenContainer.current.querySelector(`.slide-${index + 1}`),
@@ -401,9 +382,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
     let end: string;
     let additionalConfig = {};
 
-    // Slide as a trigger for Desktop
     if (isDesktop && !isSmallScreen()) {
-      // Animation for right side slides
       setSlidesAnimation(timeline);
 
       const platformHeight =
@@ -418,7 +397,6 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
       };
       duration = timeline.totalDuration() / svgCheckpointItems.length;
     } else {
-      // Clearing out the right side on mobile devices
       screenContainer.current.innerHTML = "";
 
       trigger = svgContainer.current;
@@ -439,13 +417,11 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   };
 
   useEffect(() => {
-    // Generate and set the timeline svg
     setTimelineSvg(svgContainer, timelineSvg);
 
     const { timeline, duration }: { timeline: GSAPTimeline; duration: number } =
       initScrollTrigger();
 
-    // Animation for Timeline SVG
     animateTimeline(timeline, duration);
   }, [
     timelineSvg,
@@ -460,7 +436,8 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
 
   const renderSlides = (): React.ReactNode => (
     <div
-      className="max-w-full h-96 shadow-xl bg-gray-800 rounded-2xl overflow-hidden"
+      className="max-w-full h-96 shadow-xl rounded-2xl overflow-hidden"
+      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(168,85,247,0.15)" }}
       ref={screenContainer}
     >
       <Image
@@ -472,17 +449,21 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
       />
       <div className="relative h-full w-full -mt-2">
         <div className="absolute top-0 left-0 h-full w-full">
-          {svgCheckpointItems.map((item, index) => (
-            <Image
-              className={`w-full absolute top-0 object-cover slide-${
-                index + 1
-              }`}
-              src={(item as CheckpointNode).slideImage || ""}
-              key={`${(item as CheckpointNode).title}-${index}`}
-              alt="Timeline"
-              layout="fill"
-            />
-          ))}
+          {svgCheckpointItems.map((item, index) => {
+            const slideImage = (item as CheckpointNode).slideImage;
+            if (!slideImage) return <div key={`${(item as CheckpointNode).title}-${index}`} className={`w-full absolute top-0 h-full slide-${index + 1}`} />;
+            return (
+              <Image
+                className={`w-full absolute top-0 object-cover slide-${
+                  index + 1
+                }`}
+                src={slideImage}
+                key={`${(item as CheckpointNode).title}-${index}`}
+                alt="Timeline"
+                layout="fill"
+              />
+            );
+          })}
         </div>
       </div>
     </div>

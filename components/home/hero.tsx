@@ -1,10 +1,4 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
-import { EMAIL, MENULINKS, SOCIAL_LINKS, TYPED_STRINGS } from "../../constants";
+import { MENULINKS, SOCIAL_LINKS, TYPED_STRINGS } from "../../constants";
 import React, { MutableRefObject, useEffect, useRef } from "react";
 import Typed from "typed.js";
 import Image from "next/image";
@@ -82,8 +76,10 @@ const HeroSection = React.memo(() => {
   const renderHeroContent = (): React.ReactNode => (
     <div className={HERO_STYLES.CONTENT}>
       <div className="md:mb-4 mb-2">
-        <h2 className="text-4xl seq">Hello 👋</h2>
-        <h1 className="text-3xl seq">I am Konstantinos Gkilas</h1>
+        <h2 className="text-4xl seq">Hello</h2>
+        <h1 className="text-3xl seq">
+          I am <span className="text-gradient font-bold">Konstantinos Gkilas</span>
+        </h1>
       </div>
       <p className="mb-4">
         <span className={HERO_STYLES.TYPED_SPAN} ref={typedSpanElement}></span>
@@ -123,6 +119,19 @@ const HeroSection = React.memo(() => {
       ref={targetSection}
       style={{ opacity: 0 }}
     >
+      {/* Ambient glow behind hero */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          width: "800px",
+          height: "800px",
+          top: "50%",
+          left: "20%",
+          transform: "translate(-50%, -50%)",
+          background: "radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
       {renderHeroContent()}
       {renderBackgroundImage()}
     </section>

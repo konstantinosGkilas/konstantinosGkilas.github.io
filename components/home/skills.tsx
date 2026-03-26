@@ -1,9 +1,3 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
 import { MENULINKS, SKILLS } from "../../constants";
 import Image from "next/image";
 import { MutableRefObject, useEffect, useRef, useState } from "react";
@@ -94,8 +88,7 @@ const SkillsSection = () => {
         {skills.map((skill) => (
           <span
             key={skill}
-            className="px-4 py-2 rounded-full text-sm font-medium border border-white border-opacity-20 text-white text-opacity-90"
-            style={{ background: "rgba(255,255,255,0.08)" }}
+            className="glass-card px-4 py-2 rounded-full text-sm font-medium text-white text-opacity-90"
           >
             {skill}
           </span>

@@ -1,10 +1,4 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
-
-import { EMAIL, MENULINKS, SOCIAL_LINKS } from "../../constants";
+import { MENULINKS, SOCIAL_LINKS } from "../../constants";
 import Image from "next/image";
 import Button, { ButtonTypes } from "./button";
 
@@ -42,7 +36,7 @@ const Footer = () => {
         ></Button>
         <Button
           classes="ml-3"
-          type={ButtonTypes.WHITE}
+          type={ButtonTypes.PRIMARY}
           name="LinkedIn"
           href={SOCIAL_LINKS.linkedin}
           otherProps={{
@@ -51,7 +45,7 @@ const Footer = () => {
           }}
         ></Button>
       </div>
-      <h2 className="text-center text-sm sm:text-base mt-8">
+      <h2 className="text-center text-sm sm:text-base mt-8 text-gray-400">
         Konstantinos Gkilas · Backend Engineer & Solutions Architect
       </h2>
     </>
@@ -64,14 +58,12 @@ const Footer = () => {
       className="w-full relative select-none bg-cover flex flex-col items-stretch"
       id={footerRef}
     >
-      <img
-        src="/footer-curve.svg"
-        alt="Footer"
-        className="w-full"
-        loading="lazy"
-        height={290}
-        role="presentation"
-        width={1440}
+      {/* Gradient divider replacing the SVG curve */}
+      <div
+        className="w-full h-32"
+        style={{
+          background: "linear-gradient(to bottom, #0a0a1a 0%, transparent 100%)",
+        }}
       />
       <div className="h-full w-full">
         <div className="section-container flex-col flex h-full justify-end z-10 items-center py-12">
